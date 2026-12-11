@@ -6,12 +6,12 @@ on:
       source_branch:
         description: "Source repo and branch/tag (owner/repo@ref)"
         required: true
-        default: "Q-Niranjan/registry-platform@develop"
+        default: "openg2p/registry-platform@develop"
         type: string
       image:
         description: "Docker image tag to push (e.g. user/repo:tag)"
         required: true
-        default: "qniranjan01/registry-platform-staff-ui:develop"
+        default: "openg2p/openg2p-registry-staff-ui:develop"
         type: string
       dockerfile:
         description: "Path to Dockerfile (relative to infra repo root)"
@@ -21,7 +21,7 @@ on:
       context:
         description: "Docker build context directory"
         required: true
-        default: "app/ui/staff-portal-ui"
+        default: "app/ui/staff-ui"
         type: string
 
 jobs:
@@ -110,6 +110,6 @@ jobs:
             org.opencontainers.image.revision=${{ steps.read.outputs.commit }}
             org.opencontainers.image.version=${{ steps.read.outputs.version }}
             org.opencontainers.image.vendor=${{ github.repository_owner }}
-            org.opencontainers.image.title=openg2p-registry-staff-portal-ui
-            org.opencontainers.image.description=OpenG2P Registry Staff Portal UI
+            org.opencontainers.image.title=openg2p-registry-staff-ui
+            org.opencontainers.image.description=OpenG2P Registry Staff UI
             org.openg2p.service.name=registry-staff-ui
